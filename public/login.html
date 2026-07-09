@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Hextech — Acceso</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="pagina-login">
+    <div class="login-card">
+        <div class="login-header">
+            <div class="login-icono">⚔️</div>
+            <h1>Portal Hextech</h1>
+            <p>Identifícate para gestionar el Roster</p>
+        </div>
+        
+        <div id="msg-error" class="msg-error oculto"></div>
+        
+        <form id="form-login" novalidate>
+            <div class="grupo">
+                <label for="email">Correo de Invocador</label>
+                <input type="email" id="email" name="email" placeholder="ejemplo@piltover.lol" autocomplete="email">
+                <span class="error-campo" id="error-email"></span>
+            </div>
+            
+            <div class="grupo">
+                <label for="password">Contraseña</label>
+                <div class="input-icon-wrap">
+                    <input type="password" id="password" name="password" placeholder="Tu contraseña" autocomplete="current-password">
+                    <button type="button" id="toggle-pass" title="Mostrar contraseña">👁</button>
+                </div>
+                <span class="error-campo" id="error-password"></span>
+            </div>
+            
+            <button type="submit" id="btn-login">Conectar al Nexo</button>
+        </form>
+        
+        <div class="login-footer">
+            <p>Credenciales de prueba:</p>
+            <small>admin@piltover.lol / 123456</small>
+        </div>
+    </div>
+    <script src="/js/login.js"></script>
+</body>
+</html>

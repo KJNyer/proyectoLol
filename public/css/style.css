@@ -1,0 +1,515 @@
+:root {
+    --navy:      #091428; /* Azul oscuro Cliente LoL */
+    --blue:      #0AC8B9; /* Celeste Hextech */
+    --sky:       #C8AA6E; /* Dorado LoL */
+    --ice:       #1E2328; /* Fondo oscuro secundario */
+    --white:     #F0E6D2; /* Texto claro pergamino */
+    --off:       #010A13; /* Fondo principal muy oscuro */
+    --border:    #785A28; /* Borde dorado oscuro */
+    --text:      #C8AA6E; /* Texto base dorado */
+    --muted:     #8B9B9D; /* Gris azulado */
+    --green:     #00FF00; /* Acentos de éxito */
+    --green-bg:  #003300;
+    --red:       #FF4E50; /* Acentos de daño/error */
+    --red-bg:    #330000;
+    --orange:    #D97736;
+    --orange-bg: #402000;
+    --radius:    4px;     /* Bordes más cuadrados tipo LoL */
+    --shadow:    0 4px 15px rgba(10, 200, 185, 0.15);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--text);
+    background: var(--off);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* 2. Login */
+.pagina-login {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+.login-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 2.5rem 2rem;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.login-icono {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+    line-height: 1;
+}
+
+.login-header h1 {
+    font-size: 1.6rem;
+    color: var(--navy);
+    margin-bottom: 0.3rem;
+}
+
+.login-header p {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.login-footer {
+    text-align: center;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.82rem;
+}
+
+.login-footer p {
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+}
+
+/* 3. Navbar */
+.navbar {
+    background: var(--navy);
+    padding: 0 2rem;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.navbar-titulo {
+    color: var(--white);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.navbar-usuario {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+#nombre-usuario {
+    color: #A8CFEE;
+    font-size: 0.875rem;
+}
+
+#btn-logout {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: var(--white);
+    padding: 0.35rem 0.9rem;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#btn-logout:hover {
+    background: rgba(255,255,255,0.22);
+}
+
+/* 4. Dashboard & Contenido */
+.pagina-dashboard {
+    background: var(--off);
+}
+
+.contenido {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.panel-header h2 {
+    font-size: 1.4rem;
+    color: var(--navy);
+    margin-bottom: 0.2rem;
+}
+
+.panel-subtitulo {
+    color: var(--muted);
+    font-size: 0.875rem;
+}
+
+/* Alertas de Feedback */
+.msg-global {
+    padding: 0.85rem 1.1rem;
+    border-radius: var(--radius);
+    margin-bottom: 1.25rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-left: 4px solid;
+}
+
+.msg-global.exito {
+    background: var(--green-bg);
+    color: var(--green);
+    border-color: var(--green);
+}
+
+.msg-global.error-msg {
+    background: var(--red-bg);
+    color: var(--red);
+    border-color: var(--red);
+}
+
+.msg-error {
+    background: var(--red-bg);
+    color: var(--red);
+    border: 1px solid #F5C6CB;
+    border-radius: var(--radius);
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    margin-bottom: 1.25rem;
+    font-weight: 500;
+}
+
+/* 5. Formularios */
+.panel-formulario {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow);
+}
+
+.panel-formulario h3 {
+    font-size: 1.05rem;
+    color: var(--navy);
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.form-acciones {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+/* 6. Tabla de datos */
+.tabla-contenedor {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.tabla-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.tabla-header h3 {
+    font-size: 0.95rem;
+    color: var(--navy);
+}
+
+#buscador {
+    padding: 0.4rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    font-size: 0.85rem;
+    outline: none;
+    width: 240px;
+    transition: border-color 0.2s, width 0.3s;
+}
+
+#buscador:focus {
+    border-color: var(--sky);
+    width: 300px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background: var(--navy);
+}
+
+thead th {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    color: var(--white);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+}
+
+tbody tr:last-child {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background: var(--ice);
+}
+
+tbody td {
+    padding: 0.8rem 1rem;
+    font-size: 0.9rem;
+    color: var(--text);
+    vertical-align: middle;
+}
+
+tbody td:first-child {
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-family: 'Courier New', monospace;
+    width: 60px;
+    text-align: center;
+}
+
+tbody td:nth-child(4) {
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.acciones-celda {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.cargando, .sin-datos {
+    padding: 2.5rem;
+    text-align: center;
+    color: var(--muted);
+    font-style: italic;
+    font-size: 0.9rem;
+}
+
+/* 7. Modal Overlay */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 39, 68, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+    backdrop-filter: blur(3px);
+}
+
+.modal {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 2rem;
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    animation: entrarModal 0.2s ease;
+}
+
+@keyframes entrarModal {
+    from { opacity: 0; transform: scale(0.9); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+.modal-icono { font-size: 2.5rem; margin-bottom: 0.75rem; }
+.modal h3    { color: var(--navy); margin-bottom: 0.5rem; }
+.modal p     { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+
+.modal-acciones {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+}
+
+/* 8. Componentes genéricos */
+.grupo {
+    display: flex;
+    flex-direction: column;
+}
+
+.grupo label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.35rem;
+}
+
+.grupo input {
+    padding: 0.65rem 0.9rem;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    font-family: inherit;
+}
+
+.grupo input:focus {
+    border-color: var(--sky);
+}
+
+.grupo input.valido {
+    border-color: var(--green);
+    background: var(--green-bg);
+}
+
+.grupo input.invalido {
+    border-color: var(--red);
+    background: var(--red-bg);
+}
+
+.error-campo {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--red);
+    margin-top: 0.3rem;
+    min-height: 1rem;
+}
+
+/* Toggle Password Visibility */
+.input-icon-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon-wrap input {
+    width: 100%;
+    padding-right: 2.5rem;
+}
+
+#toggle-pass {
+    position: absolute;
+    right: 0.7rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+/* Botones */
+.btn-primario {
+    background: var(--blue);
+    color: var(--white);
+    border: none;
+    padding: 0.7rem 1.4rem;
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.btn-primario:hover { background: var(--sky); }
+.btn-primario:active { transform: scale(0.97); }
+.btn-primario:disabled {
+    background: #A0B4CC;
+    cursor: not-allowed;
+}
+
+.btn-secundario {
+    background: var(--white);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 0.7rem 1.4rem;
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-secundario:hover { background: var(--off); }
+
+.btn-peligro {
+    background: var(--red);
+    color: var(--white);
+    border: none;
+    padding: 0.7rem 1.4rem;
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-peligro:hover { background: #8B0000; }
+
+.btn-editar { background: var(--orange-bg); color: var(--orange); }
+.btn-eliminar { background: var(--red-bg); color: var(--red); }
+.btn-editar, .btn-eliminar {
+    padding: 0.3rem 0.75rem;
+    border-radius: 5px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+}
+
+#btn-login {
+    width: 100%;
+    padding: 0.85rem;
+    background: var(--blue);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 0.5rem;
+}
+
+#btn-login:hover { background: var(--sky); }
+#btn-login:disabled { background: #A0B4CC; cursor: not-allowed; }
+
+/* 9. Utilidades */
+.oculto { display: none !important; }
